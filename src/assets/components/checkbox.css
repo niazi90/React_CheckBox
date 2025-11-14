@@ -1,0 +1,78 @@
+.checkbox-container {
+  width: 350px;
+  background: #ffffff10;
+  padding: 25px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+}
+
+.checkbox-container h2 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* -------- CUSTOM CHECKBOX -------- */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+  padding-left: 35px;
+  user-select: none;
+}
+
+/* Hide Default Input */
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Circle box */
+.checkmark {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  height: 22px;
+  width: 22px;
+  background-color: #ddd;
+  border-radius: 6px;
+  transition: 0.25s;
+}
+
+/* Hover Effect */
+.custom-checkbox:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When Checked */
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: #4f46e5;
+  box-shadow: 0 0 8px #4f46e5;
+}
+
+/* Checkmark Icon */
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show tick when checked */
+.custom-checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+/* Tick Icon Shape */
+.custom-checkbox .checkmark::after {
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
